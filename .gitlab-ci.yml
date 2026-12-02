@@ -17,6 +17,8 @@ build-win:
   stage: build
   script:
     - conda build --output-folder=dist conda -c conda-forge --channel=http://bcu-ci.esrf.fr/stable
+    # pwsh: conda is a function, a failure would not fail the job
+    - if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   artifacts:
     paths:
       - dist/
